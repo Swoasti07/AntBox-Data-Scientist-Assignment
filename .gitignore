@@ -1,0 +1,51 @@
+
+# Python environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE settings
+.vscode/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Raw source data
+data/raw/
+
+# Generated intermediate and investigation outputs
+outputs/cancelled_invoice_records.csv
+outputs/missing_customer_id_valid_sales.csv
+outputs/overlapping_records_removed.csv
+outputs/remaining_duplicate_records.csv
+outputs/remaining_duplicate_financial_impact.csv
+outputs/remaining_duplicate_frequency.csv
+outputs/negative_quantity_non_cancelled_details.csv
+outputs/negative_quantity_non_cancelled_records.csv
+
+# Other temporary files
+*.log
+.DS_Store
+
+# Large processed datasets
+data/processed/
+
+# Keep deployment dependencies
+!outputs/part_b_backtest_dataset.csv
+!outputs/part_c_model_predictions.csv
+
+# Exclude generated output CSVs by default
+outputs/*.csv
+
+# Keep only files required by the deployed dashboard
+!outputs/part_b_backtest_dataset.csv
+!outputs/part_c_model_predictions.csv

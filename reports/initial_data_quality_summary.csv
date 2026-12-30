@@ -1,0 +1,3 @@
+Worksheet,Total_Rows,Total_Columns,Exact_Duplicates,Missing_Customer_ID,Negative_Quantity,Non_Positive_Price,Cancelled_Invoice_Records,Earliest_Invoice_Date,Latest_Invoice_Date
+Year 2009-2010,525461,8,6865,107927,12326,3690,10206,2009-12-01 07:45:00,2010-12-09 20:01:00
+Year 2010-2011,541910,8,5268,135080,10624,2517,9288,2010-12-01 08:26:00,2011-12-09 12:50:00
