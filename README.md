@@ -1,39 +1,51 @@
 # AntBox — Customer Churn Prediction & Retention Intelligence
 
-An end-to-end data science project focused on customer churn prediction, leak-free backtesting, and data-driven retention budget optimisation using Python and Streamlit.
+An end-to-end data science project focused on transactional data cleaning, customer churn prediction, leak-free chronological backtesting, and retention budget optimisation.
 
-**Live Dashboard:** [Open Retention Intelligence](https://antbox-data-scientist-assignment-6vc4npmfjbhcnai49bxism.streamlit.app/)
+**Live Dashboard:** [Retention Intelligence](https://antbox-data-scientist-assignment-6vc4npmfjbhcnai49bxism.streamlit.app/)
 
 **GitHub Repository:** [AntBox-Data-Scientist-Assignment](https://github.com/Swoasti07/AntBox-Data-Scientist-Assignment)
 
 ---
 
-## Project Overview
+## 1. Project Overview
 
-Customer retention is an important business challenge. Identifying customers who are likely to stop purchasing allows businesses to prioritise retention campaigns and allocate their marketing budgets more effectively.
+Customer retention is an important business challenge. Businesses need to identify customers who may stop purchasing and prioritise retention campaigns without exceeding a fixed marketing budget.
 
-This project develops a complete analytical workflow to:
+This project uses the UCI Online Retail II dataset to develop an analytical workflow that:
 
-- Clean and reconcile transactional retail data.
-- Investigate missing customer identifiers, cancellations, duplicate records, and unusual purchasing behaviour.
-- Construct chronological backtesting datasets while controlling data leakage.
-- Develop and evaluate a customer churn prediction model.
-- Compare three customer retention targeting policies under a limited budget.
-- Deploy an interactive dashboard for exploring campaign performance and individual customer predictions.
+- Cleans and reconciles transactional retail data.
+- Investigates missing customer identifiers, cancellations, duplicate records, and unusual purchasing behaviour.
+- Constructs chronological backtesting datasets while controlling information leakage.
+- Develops and evaluates a customer churn prediction model.
+- Compares three customer retention targeting policies under a limited budget.
+- Deploys an interactive Streamlit dashboard for campaign analysis and customer-level predictions.
 
-## Technology Stack
+The objective is not simply to predict churn, but to identify customers whose retention may generate the greatest estimated business value.
+
+## 2. Dataset
+
+**Source:** [UCI Online Retail II Dataset](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+
+The dataset contains approximately one million online retail transaction records covering December 2009 to December 2011.
+
+The original source workbook and intermediate processed datasets are not committed to this repository.
+
+The dashboard uses precomputed analytical datasets stored in `outputs/`.
+
+## 3. Technology Stack
 
 | Category | Tools |
 |---|---|
 | Programming | Python |
-| Data Manipulation | Pandas, NumPy |
-| Machine Learning | Scikit-learn |
+| Data manipulation | Pandas, NumPy |
+| Machine learning | Scikit-learn |
 | Visualisation | Matplotlib, Seaborn |
-| Dashboard | Streamlit |
-| Testing | Pytest |
-| Version Control | Git, GitHub |
+| Interactive dashboard | Streamlit |
+| Automated testing | Pytest |
+| Version control | Git, GitHub |
 
-## Project Structure
+## 4. Repository Structure
 
 ```text
 AntBox-Data-Scientist-Assignment/
@@ -41,7 +53,38 @@ AntBox-Data-Scientist-Assignment/
 ├── app/
 │   └── app.py
 │
+├── src/
+│   ├── cancellation_investigation.py
+│   ├── customer_behavior_investigation.py
+│   ├── customer_level_dataset.py
+│   ├── data_exploration.py
+│   ├── data_quality_check.py
+│   ├── duplicate_financial_impact.py
+│   ├── duplicate_invoice_inspection.py
+│   ├── final_data_cleaning.py
+│   ├── final_part_a_validation.py
+│   ├── late_cancellation_investigation.py
+│   ├── missing_customer_id_investigation.py
+│   ├── negative_quantity_investigation.py
+│   ├── part_b_backtest_dataset.py
+│   ├── part_b_churn_label_validation.py
+│   ├── part_b_dataset_validation.py
+│   ├── part_c_churn_model.py
+│   ├── part_c_customer_overlap.py
+│   ├── part_c_dataset_inspection.py
+│   ├── part_d_budget_optimization.py
+│   ├── price_anomaly_investigation.py
+│   ├── q4_seasonality_analysis.py
+│   ├── remaining_duplicate_investigation.py
+│   ├── transaction_diagnostics.py
+│   └── transaction_revenue_reconciliation.py
+│
 ├── outputs/
+│   ├── part_a/
+│   │   ├── cleaning/
+│   │   └── investigation/
+│   ├── part_c/
+│   ├── part_d/
 │   ├── part_b_backtest_dataset.csv
 │   └── part_c_model_predictions.csv
 │
@@ -53,42 +96,46 @@ AntBox-Data-Scientist-Assignment/
 │   ├── part_c_reliability_diagram.png
 │   └── part_d_budget_optimization.md
 │
-├── src/
-│   ├── final_data_cleaning.py
-│   ├── final_part_a_validation.py
-│   ├── part_b_backtest_dataset.py
-│   ├── part_b_churn_label_validation.py
-│   ├── part_c_churn_model.py
-│   ├── part_d_budget_optimization.py
-│   └── ... additional investigation and validation scripts
-│
 ├── tests/
 │   ├── test_part_b_backtest.py
 │   └── test_part_b_churn_labels.py
 │
+├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-## Project Workflow
+**Directory responsibilities:**
+
+- `app/`: Streamlit dashboard and user interface.
+- `src/`: Data cleaning, exploratory investigation, validation, feature construction, modelling, and budget optimisation scripts.
+- `outputs/`: Generated analytical datasets, validation results, and model outputs.
+- `reports/`: Detailed methodology, findings, and supporting visualisations.
+- `tests/`: Automated tests for backtesting and churn-label logic.
+
+The two datasets at the root of `outputs/` are retained at their current locations because the dashboard reads them directly.
+
+## 5. Analytical Methodology
 
 ### Part A — Data Cleaning and Reconciliation
 
-Performed data quality assessment and transactional data cleaning.
+The first stage focused on understanding and cleaning the transactional dataset before constructing customer-level analytical data.
 
-Key activities:
+**Key investigations:**
 
-- Investigated missing Customer IDs.
-- Identified and removed overlapping duplicate records across the source data sheets.
-- Investigated cancelled invoices and negative quantity adjustments.
-- Examined extreme wholesale purchasing behaviour.
-- Analysed customers associated with multiple countries.
-- Investigated October–November revenue patterns across years.
+- Missing Customer IDs.
+- Cancelled invoices and negative quantities.
+- Duplicate records across source worksheets.
+- Extreme wholesale purchasing behaviour.
+- Customers associated with multiple countries.
+- October–November revenue patterns across years.
+- Transaction and revenue reconciliation.
 
 **Key results:**
 
 | Metric | Result |
 |---|---:|
+| Original transaction records | 1,067,371 |
 | Corrected transaction records | 1,044,848 |
 | Valid positive sales records | 1,019,654 |
 | Non-sales records | 25,194 |
@@ -97,20 +144,29 @@ Key activities:
 
 A customer-level analytical dataset was constructed with one record per identified customer.
 
+The cleaning and reconciliation decisions are documented in the Part A report.
+
 ### Part B — Leak-Free Chronological Backtesting
 
-Built a chronological customer-level backtesting framework to evaluate future purchasing activity without using information from the prediction period in historical features.
+A chronological customer-level backtesting framework was developed to evaluate future purchasing behaviour without using information from the prediction period in historical features.
 
 **Backtesting configuration:**
 
-- Historical lookback: 90 days.
-- Prediction window: 90 days.
-- First cutoff: 30 June 2010.
-- Second cutoff: 31 March 2011.
-- Active customer: At least one qualifying purchase in the preceding 90 days.
-- Churn definition: No qualifying positive purchase during the subsequent 90-day prediction window.
+| Parameter | Configuration |
+|---|---|
+| Historical lookback | 90 days |
+| Prediction window | 90 days |
+| First cutoff | 30 June 2010 |
+| Second cutoff | 31 March 2011 |
+| Active customer | At least one qualifying purchase in the preceding 90 days |
+| Churn definition | No qualifying positive purchase in the subsequent 90 days |
 
-Customer features include:
+The resulting dataset contains 3,717 customer snapshots across the two evaluation periods:
+
+- First cutoff: 1,984 records.
+- Second cutoff: 1,733 records.
+
+**Customer-level features include:**
 
 - Purchase frequency.
 - Monetary value.
@@ -120,13 +176,15 @@ Customer features include:
 - Customer tenure.
 - Repeat customer indicator.
 
-Additional cancellation investigations were incorporated to conservatively exclude certain potentially cancelled historical invoices. These candidate cancellation matches are heuristic and are not confirmed transaction-level matches.
+Late cancellation investigations were incorporated to conservatively exclude certain potentially cancelled historical invoices.
 
-Automated tests validate chronological boundaries, feature construction, cancellation handling, and churn labels.
+These candidate cancellation matches are heuristic and are not confirmed transaction-level matches.
+
+Automated tests cover chronological boundaries, feature construction, cancellation handling, and churn labels.
 
 ### Part C — Customer Churn Prediction
 
-Developed and evaluated a regularised Logistic Regression model against a recency-based rule baseline.
+A regularised Logistic Regression model was developed and evaluated against a recency-based rule baseline.
 
 The model uses seven customer-level behavioural features and a chronological training/testing split.
 
@@ -144,7 +202,7 @@ A reliability diagram was also generated to examine probability calibration.
 
 ### Part D — Retention Budget Optimisation
 
-Compared three targeting strategies using the out-of-time test dataset.
+Three customer targeting policies were compared using the out-of-time test dataset.
 
 **Campaign assumptions:**
 
@@ -157,13 +215,20 @@ Compared three targeting strategies using the out-of-time test dataset.
 
 **Targeting policies:**
 
-1. **Policy A — Recency-Based:** Prioritises customers based on purchase recency.
-2. **Policy B — Churn Probability:** Prioritises customers with the highest predicted churn probabilities.
-3. **Policy C — Expected Net Value:** Prioritises customers with positive expected net value.
+1. **Policy A — Recency-Based:** Prioritises customers based on days since their last purchase.
+2. **Policy B — Churn Probability:** Prioritises customers with the highest predicted probability of churn.
+3. **Policy C — Expected Net Value:** Prioritises customers with positive expected net value, subject to the available budget.
 
 Expected net value is calculated as:
 
-`P(Churn) × Save Rate × Gross Margin × Expected Spend − Retention Cost`
+\[
+\text{Expected Net Value}
+=
+P(\text{Churn}) \times \text{Save Rate}
+\times \text{Gross Margin}
+\times \text{Expected Spend}
+-\text{Cost}
+\]
 
 Expected spend is based on each customer's last-90-day monetary value.
 
@@ -175,17 +240,19 @@ Expected spend is based on each customer's last-90-day monetary value.
 | B — Churn Probability | 174 | -$1,719.35 | -65.88% |
 | C — Expected Net Value | 174 | $3,936.29 | 150.82% |
 
-Policy A produced the highest estimated net profit under the specified assumptions.
+**Business recommendation:**
 
-These are model-based estimates, not realised campaign outcomes. They depend on the assumed save rate, gross margin, and retention cost.
+Policy A produced the highest estimated net profit in the evaluated test window under the specified campaign assumptions. Policy C also produced positive estimated returns, while Policy B generated a negative estimated result. The estimates depend on the assumed save rate, gross margin, retention cost, and expected customer spend; actual campaign outcomes may differ.
 
-## Interactive Streamlit Dashboard
+These figures are model-based estimates, not realised campaign profits.
 
-The project includes a deployed dashboard called **Retention Intelligence**.
+## 6. Interactive Streamlit Dashboard
+
+The project includes a publicly deployed dashboard called **Retention Intelligence**.
 
 [Launch the Live Dashboard](https://antbox-data-scientist-assignment-6vc4npmfjbhcnai49bxism.streamlit.app/)
 
-### Dashboard Features
+**Dashboard features:**
 
 - Adjustable campaign budget.
 - Configurable retention offer cost.
@@ -198,7 +265,9 @@ The project includes a deployed dashboard called **Retention Intelligence**.
 - Target/Skip recommendation.
 - Downloadable analytical results.
 
-## Installation and Setup
+The application uses precomputed datasets to support efficient deployment.
+
+## 7. Installation and Setup
 
 ### 1. Clone the repository
 
@@ -225,25 +294,27 @@ Activate it on Windows:
 python -m pip install -r requirements.txt
 ```
 
-### 4. Run the Streamlit dashboard
+### 4. Run the dashboard
 
 ```bash
 streamlit run app/app.py
 ```
 
-The committed dashboard datasets are available in the `outputs/` directory. The original source workbook and intermediate processed datasets are not included in the repository.
+The committed dashboard datasets are available in `outputs/`.
 
-## Testing
+**Data availability:** The original UCI workbook and intermediate processed datasets are not included in the repository. Consequently, the dashboard can be run using the committed precomputed outputs, but regenerating the complete analysis requires obtaining the original dataset and following the relevant data-processing scripts.
 
-Run the automated test suite:
+## 8. Testing and Validation
+
+Run the automated tests from the repository root:
 
 ```bash
 python -m pytest tests -v
 ```
 
-**Latest test result: 7 passed.**
+The previously reported test run completed with **7 passing tests**.
 
-Tests cover:
+The tests cover:
 
 - Historical feature leakage prevention.
 - Late cancellation candidate handling.
@@ -251,13 +322,33 @@ Tests cover:
 - Prediction window boundaries.
 - Customer activity definitions.
 - Cancellation date boundaries.
-- Independent churn label validation.
+- Independent churn-label validation.
 
-## Reports and Documentation
+## 9. Assumptions and Limitations
 
-Detailed methodology, validation results, and findings are available in the `reports/` directory.
+The following limitations should be considered when interpreting the results:
 
-These reports document the analytical decisions and assumptions made throughout the project.
+- Missing Customer IDs prevent reliable customer-level attribution for all transactions.
+- Certain cancellation matches are heuristic rather than confirmed transaction-level links.
+- Churn is defined using the absence of a qualifying positive purchase during a fixed 90-day prediction window.
+- The churn model is evaluated on a chronological out-of-time test period.
+- Model performance and targeting results are based on the available historical dataset and evaluation windows.
+- Campaign profitability depends on assumed save rate, gross margin, retention cost, and expected spend.
+- Estimated campaign profit does not represent experimentally measured retention impact.
+- The results do not establish that a customer would actually have been retained following a campaign.
+
+## 10. Reports and Documentation
+
+Detailed methodology, validation results, and findings are available in the `reports/` directory:
+
+- Part A: Data Cleaning and Reconciliation Report.
+- Part B: Backtesting Methodology.
+- Part C: Churn Prediction Report.
+- Part C: Reliability Diagram.
+- Part D: Budget Optimisation Report.
+- Initial Data Quality Summary.
+
+These reports provide additional details about analytical decisions, assumptions, and validation.
 
 ---
 
