@@ -50,59 +50,39 @@ The dashboard uses precomputed analytical datasets stored in `outputs/`.
 ```text
 AntBox-Data-Scientist-Assignment/
 │
-├── app/
-│   └── app.py
+├── data/
 │
 ├── src/
-│   ├── cancellation_investigation.py
-│   ├── customer_behavior_investigation.py
-│   ├── customer_level_dataset.py
-│   ├── data_exploration.py
-│   ├── data_quality_check.py
-│   ├── duplicate_financial_impact.py
-│   ├── duplicate_invoice_inspection.py
-│   ├── final_data_cleaning.py
-│   ├── final_part_a_validation.py
-│   ├── late_cancellation_investigation.py
-│   ├── missing_customer_id_investigation.py
-│   ├── negative_quantity_investigation.py
-│   ├── part_b_backtest_dataset.py
-│   ├── part_b_churn_label_validation.py
-│   ├── part_b_dataset_validation.py
-│   ├── part_c_churn_model.py
-│   ├── part_c_customer_overlap.py
-│   ├── part_c_dataset_inspection.py
-│   ├── part_d_budget_optimization.py
-│   ├── price_anomaly_investigation.py
-│   ├── q4_seasonality_analysis.py
-│   ├── remaining_duplicate_investigation.py
-│   ├── transaction_diagnostics.py
-│   └── transaction_revenue_reconciliation.py
+│   ├── part a/
+│   ├── part b/
+│   ├── part c/
+│   └── part d/
 │
 ├── outputs/
-│   ├── part_a/
+│   ├── part a/
 │   │   ├── cleaning/
 │   │   └── investigation/
-│   ├── part_c/
-│   ├── part_d/
+│   ├── part c/
+│   ├── part d/
 │   ├── part_b_backtest_dataset.csv
+│   ├── part_c_calibration_metrics.csv
+│   ├── part_c_model_metrics.csv
 │   └── part_c_model_predictions.csv
 │
 ├── reports/
-│   ├── Part_a_Data_Cleaning_and_Reconciliation_Report.md
 │   ├── initial_data_quality_summary.csv
+│   ├── Part_a_Data_Cleaning_and_Reconciliation_Report.md
 │   ├── part_b_backtesting_methodology.md
+│   ├── part_c_calibration_comparison.png
 │   ├── part_c_churn_prediction.md
 │   ├── part_c_reliability_diagram.png
 │   └── part_d_budget_optimization.md
 │
+├── app/
 ├── tests/
-│   ├── test_part_b_backtest.py
-│   └── test_part_b_churn_labels.py
-│
-├── .gitignore
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 **Directory responsibilities:**
@@ -148,7 +128,7 @@ The cleaning and reconciliation decisions are documented in the Part A report.
 
 ### Part B — Leak-Free Chronological Backtesting
 
-A chronological customer-level backtesting framework was developed to evaluate future purchasing behaviour without using information from the prediction period in historical features.
+A chronological customer-level backtesting framework was developed to evaluate future purchasing behaviour while preventing information from the prediction period from entering historical features.
 
 **Backtesting configuration:**
 
@@ -156,15 +136,17 @@ A chronological customer-level backtesting framework was developed to evaluate f
 |---|---|
 | Historical lookback | 90 days |
 | Prediction window | 90 days |
-| First cutoff | 30 June 2010 |
-| Second cutoff | 31 March 2011 |
+| Training cutoff | 30 June 2010 |
+| Calibration cutoff | 30 September 2010 |
+| Testing cutoff | 31 March 2011 |
 | Active customer | At least one qualifying purchase in the preceding 90 days |
 | Churn definition | No qualifying positive purchase in the subsequent 90 days |
 
-The resulting dataset contains 3,717 customer snapshots across the two evaluation periods:
+The final dataset contains **5,705 customer snapshots** across three chronological periods:
 
-- First cutoff: 1,984 records.
-- Second cutoff: 1,733 records.
+- Training period (June 2010): 1,984 records.
+- Calibration period (September 2010): 1,988 records.
+- Testing period (March 2011): 1,733 records.
 
 **Customer-level features include:**
 
@@ -180,13 +162,11 @@ Late cancellation investigations were incorporated to conservatively exclude cer
 
 These candidate cancellation matches are heuristic and are not confirmed transaction-level matches.
 
-Automated tests cover chronological boundaries, feature construction, cancellation handling, and churn labels.
+Automated tests cover chronological boundaries, historical feature construction, cancellation handling, customer activity definitions, and churn labels.
 
-### Part C — Customer Churn Prediction
+### Part C — Customer Churn Prediction and Probability Calibration
 
-A regularised Logistic Regression model was developed and evaluated against a recency-based rule baseline.
-
-The model uses seven customer-level behavioural features and a chronological training/testing split.
+A regularised Logistic Regression model was developed to predict customer churn using seven customer-level behavioural features. Its performance was evaluated against a recency-based rule baseline using a chronological data split.
 
 **Out-of-time test performance:**
 
@@ -198,7 +178,26 @@ The model uses seven customer-level behavioural features and a chronological tra
 
 The Logistic Regression model achieved stronger performance across all three reported metrics.
 
-A reliability diagram was also generated to examine probability calibration.
+**Probability Calibration**
+
+As an additional experiment, two probability calibration methods were evaluated:
+
+- **Platt Scaling:** A logistic regression-based transformation applied to the model's raw decision scores.
+- **Isotonic Regression:** A non-parametric calibration method that learns a monotonic mapping from raw model scores to probabilities.
+
+The calibration workflow used the September 2010 period for fitting the calibrators, while the March 2011 period was reserved for out-of-time evaluation.
+
+**Calibration comparison on the test set:**
+
+| Model | PR-AUC | ROC-AUC | Brier Score | ECE |
+|---|---:|---:|---:|---:|
+| Uncalibrated | 0.5686 | 0.7032 | **0.2126** | **0.0317** |
+| Platt Scaling | 0.5686 | 0.7032 | 0.2163 | 0.0608 |
+| Isotonic Regression | 0.5565 | 0.6978 | 0.2169 | 0.0655 |
+
+Neither calibration method improved the original model's calibration metrics on the test set. The uncalibrated Logistic Regression model retained the lowest Brier Score and Expected Calibration Error (ECE).
+
+The calibration comparison is documented in `outputs/part_c_calibration_metrics.csv`, with a visual comparison available in `reports/part_c_calibration_comparison.png`.
 
 ### Part D — Retention Budget Optimisation
 
@@ -312,7 +311,7 @@ Run the automated tests from the repository root:
 python -m pytest tests -v
 ```
 
-The previously reported test run completed with **7 passing tests**.
+The latest verified automated test run completed successfully with **7 passing tests**.
 
 The tests cover:
 
@@ -341,16 +340,15 @@ The following limitations should be considered when interpreting the results:
 
 Detailed methodology, validation results, and findings are available in the `reports/` directory:
 
-- Part A: Data Cleaning and Reconciliation Report.
-- Part B: Backtesting Methodology.
-- Part C: Churn Prediction Report.
-- Part C: Reliability Diagram.
-- Part D: Budget Optimisation Report.
-- Initial Data Quality Summary.
+- `Part_a_Data_Cleaning_and_Reconciliation_Report.md` — Part A: Data Cleaning and Reconciliation.
+- `part_b_backtesting_methodology.md` — Part B: Chronological Backtesting Methodology.
+- `part_c_churn_prediction.md` — Part C: Churn Prediction Analysis.
+- `part_c_reliability_diagram.png` — Part C: Reliability Diagram.
+- `part_c_calibration_comparison.png` — Part C: Platt Scaling and Isotonic Regression Comparison.
+- `part_d_budget_optimization.md` — Part D: Budget Optimisation.
+- `initial_data_quality_summary.csv` — Initial Data Quality Summary.
 
-These reports provide additional details about analytical decisions, assumptions, and validation.
-
----
+These reports provide additional details about analytical decisions, assumptions, validation, and model evaluation.
 
 ## Author
 
