@@ -6,7 +6,7 @@ from pathlib import Path
 # 1. Define project paths
 # --------------------------------------------------
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parents[2]
 
 DATA_PATH = BASE_DIR / "data" / "raw" / "online_retail_II.xlsx"
 OUTPUT_DIR = BASE_DIR / "outputs"
@@ -190,14 +190,15 @@ removed_records.drop(
 # This preserves all remaining records, including cancellations,
 # missing customer IDs, zero-price records, and negative quantities.
 
-import os
-
 # Create the processed folder if it does not already exist.
-os.makedirs("data/processed", exist_ok=True)
+PROCESSED_DIR = BASE_DIR / "data" / "processed"
+PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
 # Save the overlap-corrected dataset.
+OUTPUT_FILE = PROCESSED_DIR / "online_retail_corrected.csv"
+
 df.to_csv(
-    "data/processed/online_retail_corrected.csv",
+    OUTPUT_FILE,
     index=False
 )
 

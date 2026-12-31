@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parents[2]
 DATA_PATH = PROJECT_DIR / "outputs" / "part_b_backtest_dataset.csv"
 
 df = pd.read_csv(DATA_PATH)

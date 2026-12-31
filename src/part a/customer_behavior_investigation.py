@@ -7,7 +7,7 @@ from pathlib import Path
 # 1. Define project paths
 # --------------------------------------------------
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parents[2]
 
 DATA_FILE = PROJECT_DIR / "data" / "raw" / "online_retail_II.xlsx"
 OUTPUT_DIR = PROJECT_DIR / "outputs"

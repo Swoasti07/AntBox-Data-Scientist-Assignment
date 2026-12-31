@@ -13,7 +13,7 @@ import pandas as pd
 # Step 1: Define dataset path
 # ------------------------------------------------------------
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DATA_PATH = PROJECT_ROOT / "data" / "raw" / "online_retail_II.xlsx"
 
