@@ -8,13 +8,13 @@ import pandas as pd
 # PART D: CUSTOMER TARGETING AND BUDGET OPTIMISATION
 # ---------------------------------------------------------
 
-BASE_DIR = Path(__file__).resolve().parents[1]
+BASE_DIR = Path(__file__).resolve().parents[2]
 
 BACKTEST_FILE = BASE_DIR / "outputs" / "part_b_backtest_dataset.csv"
 PREDICTIONS_FILE = BASE_DIR / "outputs" / "part_c_model_predictions.csv"
 
-SUMMARY_FILE = BASE_DIR / "outputs" / "part_d_policy_comparison.csv"
-TARGETS_FILE = BASE_DIR / "outputs" / "part_d_customer_targets.csv"
+SUMMARY_FILE = BASE_DIR / "outputs" / "part d" / "part_d_policy_comparison.csv"
+TARGETS_FILE = BASE_DIR / "outputs" / "part d" / "part_d_customer_targets.csv"
 
 
 # ---------------------------------------------------------
