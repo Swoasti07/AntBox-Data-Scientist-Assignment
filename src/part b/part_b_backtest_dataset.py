@@ -10,13 +10,15 @@ import pandas as pd
 # 1. DEFINE PROJECT PATHS AND BACKTEST CUTOFFS
 # --------------------------------------------------
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parents[2]
 
 DATA_PATH = PROJECT_DIR / "data" / "processed" / "online_retail_corrected.csv"
 
 CANDIDATE_PATH = (
     PROJECT_DIR
     / "outputs"
+    / "part a"
+    / "investigation"
     / "possible_line_level_cancellation_matches.csv"
 )
 
@@ -25,6 +27,7 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 
 CUTOFF_DATES = [
     pd.Timestamp("2010-06-30"),
+    pd.Timestamp("2010-09-30"),
     pd.Timestamp("2011-03-31")
 ]
 

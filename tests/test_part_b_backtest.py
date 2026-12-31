@@ -21,6 +21,8 @@ DATA_PATH = (
 CANDIDATE_PATH = (
     PROJECT_DIR
     / "outputs"
+    / "part a"
+    / "investigation"
     / "possible_line_level_cancellation_matches.csv"
 )
 
@@ -32,6 +34,7 @@ BACKTEST_PATH = (
 
 CUTOFF_DATES = [
     pd.Timestamp("2010-06-30"),
+    pd.Timestamp("2010-09-30"),
     pd.Timestamp("2011-03-31")
 ]
 
@@ -387,7 +390,11 @@ def test_prediction_windows_are_90_days_and_non_overlapping():
 
     # Verify that the first prediction window ends
     # before the second prediction window begins.
-    assert windows[0][1] <= windows[1][0]
+    for previous_window, current_window in zip(
+    windows,
+    windows[1:]
+    ):
+        assert previous_window[1] <= current_window[0]
 
 
 # --------------------------------------------------
