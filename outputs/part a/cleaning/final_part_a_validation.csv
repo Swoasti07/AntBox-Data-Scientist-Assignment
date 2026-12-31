@@ -1,0 +1,6 @@
+Validation_Check,Passed
+Corrected records equal sales plus non-sales records,True
+All cleaned sales satisfy positive-sales conditions,True
+"Customer-level dataset has unique, non-missing IDs",True
+Customer-level quantity reconciles with identified sales,True
+Customer-level spending reconciles with identified sales,True

@@ -1,0 +1,17 @@
+Metric,Value
+Total corrected records,1044848.0
+Unique invoices,53628.0
+Unique identified customers,5942.0
+Missing Customer IDs,235287.0
+Exact duplicate records,11812.0
+Cancellation-prefixed records,19165.0
+Negative quantity records,22557.0
+Zero-price records,6024.0
+Negative-price records,5.0
+Raw recorded line value,18909762.118
+Valid positive sales records,1019654.0
+Valid positive sales invoices,40077.0
+Valid positive sales quantity,11239346.0
+Valid positive sales revenue,20533741.917999998
+Positive sales records with Customer ID,791045.0
+Positive sales records without Customer ID,228609.0

@@ -1,0 +1,20 @@
+Column,Missing_Values,Missing_Percentage
+Invoice,0,0.0
+StockCode,0,0.0
+Description,4275,0.41
+Quantity,0,0.0
+InvoiceDate,0,0.0
+Price,0,0.0
+Customer ID,235287,22.52
+Country,0,0.0
+SourceSheet,0,0.0
+Revenue,0,0.0
+is_cancelled_invoice,0,0.0
+is_negative_quantity,0,0.0
+is_zero_quantity,0,0.0
+is_negative_price,0,0.0
+is_zero_price,0,0.0
+is_missing_customer_id,0,0.0
+is_invalid_invoice_date,0,0.0
+is_missing_invoice,0,0.0
+Record_Category,0,0.0

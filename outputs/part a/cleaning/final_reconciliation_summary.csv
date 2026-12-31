@@ -1,0 +1,17 @@
+Metric,Value
+Total corrected records,1044848.0
+Valid positive sales records,1019654.0
+Non-sales records,25194.0
+Unique sales invoices,40077.0
+Unique identified sales customers,5878.0
+Sales records with missing Customer ID,228609.0
+Total positive sales quantity,11239346.0
+Total positive sales revenue,20533741.917999998
+Total recorded line value in corrected dataset,18909762.118
+Cancellation records,19165.0
+Negative quantity adjustment records,3393.0
+Negative price adjustment records,5.0
+Zero price records,2631.0
+Zero quantity records,0.0
+Invalid invoice date records,0.0
+Missing invoice records,0.0
